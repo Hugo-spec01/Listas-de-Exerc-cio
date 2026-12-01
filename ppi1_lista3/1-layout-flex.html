@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1 - Layout Flexbox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Barra superior estilo janela do navegador */
+        .top-bar {
+            height: 60px;
+            background-color: #2b2d2f;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: #00b8a9;
+        }
+
+        /* Container principal abaixo da barra escura */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            width: 100%;
+        }
+
+        nav {
+            width: 220px;
+            background-color: #f37b21;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 12%;
+            min-height: 60px;
+            background-color: #00a3da;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+
+        main {
+            flex: 1;
+            background-color: #5b48a2;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+
+        footer {
+            height: 12%;
+            min-height: 60px;
+            background-color: #0095c8;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <div class="main-wrapper">
+        <nav>NAVEGAÇÃO</nav>
+        <div class="right-column">
+            <header>CABEÇALHO</header>
+            <main>CONTEÚDO</main>
+            <footer>RODAPÉ</footer>
+        </div>
+    </div>
+</body>
+</html>

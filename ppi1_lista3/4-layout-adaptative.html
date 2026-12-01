@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 4 - Layout Adaptativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        body {
+            padding: 10px;
+            background-color: #ffffff;
+        }
+
+        .layout {
+            display: grid;
+            min-height: calc(100vh - 20px);
+            gap: 10px;
+            grid-template-columns: 160px 1fr 160px;
+            grid-template-rows: 60px 60px 1fr 60px 50px;
+            grid-template-areas:
+                "header header header"
+                "left banner right"
+                "left main right"
+                "left low right"
+                "footer footer footer";
+        }
+
+        .item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+        }
+
+        header      { grid-area: header; background-color: #f3b200; }
+        .left-aside { grid-area: left;   background-color: #1c8c42; align-items: flex-start; padding-top: 20px; }
+        .banner     { grid-area: banner; background-color: #dc3c2a; }
+        main        { grid-area: main;   background-color: #367be5; flex-direction: column; gap: 8px; }
+        .low        { grid-area: low;    background-color: #1c8c42; justify-content: flex-start; padding-left: 20px; }
+        .right-aside{ grid-area: right;  background-color: #f3b200; align-items: flex-start; padding-top: 20px; }
+        footer      { grid-area: footer; background-color: #367be5; }
+
+        /* Ajuste para telas médias (tablets) */
+        @media screen and (max-width: 900px) {
+            .layout {
+                grid-template-columns: 150px 1fr;
+                grid-template-rows: 60px 60px 1fr 60px 60px 50px;
+                grid-template-areas:
+                    "header header"
+                    "left banner"
+                    "left main"
+                    "left low"
+                    "right right"
+                    "footer footer";
+            }
+            .right-aside {
+                align-items: center;
+                padding-top: 10px;
+            }
+        }
+
+        /* Ajuste para telas pequenas (celulares) */
+        @media screen and (max-width: 600px) {
+            .layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: 60px 60px 60px 350px 60px 60px 50px;
+                grid-template-areas:
+                    "header"
+                    "banner"
+                    "left"
+                    "main"
+                    "right"
+                    "low"
+                    "footer";
+            }
+            .left-aside, .right-aside {
+                align-items: center;
+                padding-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <header class="item">Header</header>
+        <aside class="item left-aside">Left Aside</aside>
+        <section class="item banner">Banner</section>
+        <main class="item">
+            <span>Main Content</span>
+            <small id="dimensoes"></small>
+        </main>
+        <section class="item low">Low Content</section>
+        <aside class="item right-aside">Right Aside</aside>
+        <footer class="item">Footer</footer>
+    </div>
+
+    <script>
+        const mainEl = document.querySelector('main');
+        const infoEl = document.getElementById('dimensoes');
+        function atualizarTamanho() {
+            infoEl.textContent = `Width: ${mainEl.offsetWidth}, Height: ${mainEl.offsetHeight}`;
+        }
+        window.addEventListener('resize', atualizarTamanho);
+        atualizarTamanho();
+    </script>
+</body>
+</html>

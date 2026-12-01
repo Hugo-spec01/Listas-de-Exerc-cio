@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 8 - Layout Mosaico Responsivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ededed;
+            padding: 20px;
+        }
+
+        /* Layout 1 (Superior Esquerdo da imagem) */
+        .bento-grid {
+            width: 100%;
+            max-width: 850px;
+            height: 450px;
+            background-color: #ffffff;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 70px 1.4fr 0.9fr 1.1fr;
+            grid-template-rows: 1fr 1.4fr 1fr;
+            grid-template-areas:
+                "dots blue   blue   orange"
+                "dots brown  mint   orange"
+                "pink pink   green  green";
+        }
+
+        .dots-bar {
+            grid-area: dots;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+        }
+
+        .c1 { background-color: #f4a488; }
+        .c2 { background-color: #c7d9d8; }
+        .c3 { background-color: #d3c4e3; }
+        .c4 { background-color: #f99b1c; }
+
+        .block-blue   { grid-area: blue;   background-color: #b4c7e7; }
+        .block-orange { grid-area: orange; background-color: #f9a825; }
+        .block-brown  { grid-area: brown;  background-color: #c9a7a7; }
+        .block-mint   { grid-area: mint;   background-color: #cce0df; }
+        .block-pink   { grid-area: pink;   background-color: #f4b6a4; }
+        .block-green  { grid-area: green;  background-color: #b5ca7e; }
+
+        /* Adaptação obrigatória para telas abaixo de 500px */
+        @media screen and (max-width: 500px) {
+            .bento-grid {
+                height: auto;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 60px 110px 110px 110px 110px;
+                grid-template-areas:
+                    "dots   dots"
+                    "blue   blue"
+                    "brown  mint"
+                    "orange pink"
+                    "green  green";
+            }
+
+            .dots-bar {
+                flex-direction: row;
+                justify-content: space-evenly;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bento-grid">
+        <div class="dots-bar">
+            <span class="circle c1"></span>
+            <span class="circle c2"></span>
+            <span class="circle c3"></span>
+            <span class="circle c4"></span>
+        </div>
+        <div class="block-blue"></div>
+        <div class="block-orange"></div>
+        <div class="block-brown"></div>
+        <div class="block-mint"></div>
+        <div class="block-pink"></div>
+        <div class="block-green"></div>
+    </div>
+</body>
+</html>

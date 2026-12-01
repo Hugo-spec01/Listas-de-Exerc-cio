@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 2 - Slide Show Flexbox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f6;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            height: 450px;
+            gap: 12px;
+        }
+
+        .card {
+            position: relative;
+            flex: 1;
+            border-radius: 30px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            align-items: flex-end;
+            padding: 15px;
+        }
+
+        /* Expande o card ao passar o mouse */
+        .card:hover {
+            flex: 6;
+        }
+
+        /* Sombra inferior para leitura do texto */
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 45%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .info {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .icon {
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .text {
+            color: #ffffff;
+            opacity: 0;
+            transform: translateX(15px);
+            white-space: nowrap;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .card:hover .text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .text h3 {
+            font-size: 1.1rem;
+            margin-bottom: 2px;
+        }
+
+        .text p {
+            font-size: 0.85rem;
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80');">
+            <div class="info">
+                <div class="icon" style="color: #e91e63;">🚶</div>
+                <div class="text">
+                    <h3>Montanhas</h3>
+                    <p>Trilha nas alturas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background-image: url('https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1000&q=80');">
+            <div class="info">
+                <div class="icon" style="color: #f44336;">❄️</div>
+                <div class="text">
+                    <h3>Oretemauw</h3>
+                    <p>Omuke trughte a otufta</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80');">
+            <div class="info">
+                <div class="icon" style="color: #ff9800;">🌲</div>
+                <div class="text">
+                    <h3>Floresta</h3>
+                    <p>Luz entre as árvores</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80');">
+            <div class="info">
+                <div class="icon" style="color: #2e7d32;">💧</div>
+                <div class="text">
+                    <h3>Vale Verde</h3>
+                    <p>Neblina matinal</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background-image: url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80');">
+            <div class="info">
+                <div class="icon" style="color: #3f51b5;">☀️</div>
+                <div class="text">
+                    <h3>Deserto</h3>
+                    <p>Pôr do sol árido</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
